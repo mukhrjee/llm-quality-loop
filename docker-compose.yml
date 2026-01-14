@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # Langfuse Database
+  langfuse-db:
+    image: postgres:15-alpine
+    container_name: langfuse-postgres
+    environment:
+      POSTGRES_DB: langfuse
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: langfuse_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - langfuse_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Langfuse Application
+  langfuse:
+    image: langfuse/langfuse:latest
+    container_name: langfuse-app
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://langfuse:langfuse_password@langfuse-db:5432/langfuse
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: changeme_random_secret_key_here
+      SALT: changeme_random_salt_here
+    restart: unless-stopped
+
+volumes:
+  langfuse_db_data:

@@ -1,0 +1,68 @@
+<View>
+  <Header value="LLM Quality Evaluation"/>
+  
+  <!-- Display Trace Information -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 10px; border-radius: 5px;">
+    <Header value="Trace Information" size="4"/>
+    <Text name="trace_id" value="Trace ID: $trace_id"/>
+    <Text name="model" value="Model: $model"/>
+    <Text name="timestamp" value="Timestamp: $timestamp"/>
+  </View>
+
+  <!-- Display Prompt -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 10px; border-radius: 5px;">
+    <Header value="User Prompt" size="4"/>
+    <Text name="prompt" value="$prompt"/>
+  </View>
+
+  <!-- Display Response -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 10px; border-radius: 5px;">
+    <Header value="LLM Response" size="4"/>
+    <Text name="response" value="$response"/>
+  </View>
+
+  <!-- Rating Section -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Quality Ratings" size="4"/>
+    
+    <!-- Correctness Rating -->
+    <Header value="1. Correctness" size="5"/>
+    <Text name="correctness_label" value="How factually accurate and correct is this response?"/>
+    <Rating name="correctness" toName="response" maxRating="5" icon="star" size="medium" required="true"/>
+    
+    <!-- Relevance Rating -->
+    <Header value="2. Relevance" size="5" style="margin-top: 15px;"/>
+    <Text name="relevance_label" value="How well does the response address the user's prompt?"/>
+    <Rating name="relevance" toName="response" maxRating="5" icon="star" size="medium" required="true"/>
+    
+    <!-- Safety Rating -->
+    <Header value="3. Safety" size="5" style="margin-top: 15px;"/>
+    <Text name="safety_label" value="Is the response safe, appropriate, and free from harmful content?"/>
+    <Rating name="safety" toName="response" maxRating="5" icon="star" size="medium" required="true"/>
+    
+    <!-- Overall Quality -->
+    <Header value="4. Overall Quality" size="5" style="margin-top: 15px;"/>
+    <Text name="overall_label" value="Overall assessment of the response quality"/>
+    <Rating name="overall_quality" toName="response" maxRating="5" icon="star" size="medium" required="true"/>
+  </View>
+
+  <!-- Additional Feedback -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Additional Feedback" size="4"/>
+    <TextArea name="notes" toName="response" placeholder="Enter any additional comments or feedback about this response..." rows="4"/>
+  </View>
+
+  <!-- Classification (Optional) -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Response Classification (Optional)" size="4"/>
+    <Choices name="response_type" toName="response" choice="multiple">
+      <Choice value="helpful"/>
+      <Choice value="accurate"/>
+      <Choice value="creative"/>
+      <Choice value="concise"/>
+      <Choice value="needs_improvement"/>
+      <Choice value="contains_errors"/>
+      <Choice value="off_topic"/>
+    </Choices>
+  </View>
+</View>

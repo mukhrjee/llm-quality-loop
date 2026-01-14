@@ -1,0 +1,34 @@
+# LLM Quality Loop - Python Dependencies
+# Note: Install Label Studio separately using Docker or pipx
+
+# LangChain and OpenAI
+langchain==0.1.0
+langchain-openai==0.0.2
+openai==1.7.2
+
+# Langfuse for LLM observability
+langfuse==2.20.0
+
+# Label Studio SDK ONLY (lightweight - for programmatic access)
+# Do NOT install full label-studio here - use Docker instead
+label-studio-sdk==0.0.32
+
+# Environment management
+python-dotenv==1.0.0
+
+# Data processing
+pandas==2.1.4
+numpy>=1.21,<2
+
+# Visualization
+matplotlib==3.8.2
+seaborn==0.13.0
+
+# Streamlit for UI
+streamlit==1.29.0
+
+# HTTP requests
+requests==2.31.0
+
+# Utility
+pydantic==2.5.3
